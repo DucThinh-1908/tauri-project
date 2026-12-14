@@ -52,6 +52,8 @@ src-tauri/
   tauri.conf.json Tên app, cửa sổ, đóng gói
 ```
 
+Giải thích các file cấu hình giao diện: [docs/giao-dien.md](docs/giao-dien.md).
+
 ## Thêm một lệnh Rust mới
 
 Ví dụ lệnh cộng hai số:
