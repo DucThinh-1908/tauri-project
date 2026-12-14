@@ -33,7 +33,7 @@ export function GreetForm() {
           type="submit"
           className="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
         >
-          Chào
+          Xin chào
         </button>
       </form>
       <p role="status" className="min-h-6">
