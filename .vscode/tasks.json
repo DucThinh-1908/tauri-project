@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Chạy app",
+      "type": "npm",
+      "script": "app:dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Kiểm tra toàn bộ",
+      "type": "npm",
+      "script": "check",
+      "problemMatcher": []
+    }
+  ]
+}

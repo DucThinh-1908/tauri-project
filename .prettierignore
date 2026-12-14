@@ -1,0 +1,7 @@
+.next
+out
+node_modules
+package-lock.json
+src-tauri
+AGENTS.md
+next-env.d.ts

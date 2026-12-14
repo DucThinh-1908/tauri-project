@@ -1,0 +1,38 @@
+{
+  "name": "hello-tauri",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 1420",
+    "build": "next build",
+    "tauri": "tauri",
+    "lint": "eslint",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build",
+    "app:exe": "tauri build --no-bundle",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write . && cargo fmt --manifest-path src-tauri/Cargo.toml",
+    "format:check": "prettier --check . && cargo fmt --manifest-path src-tauri/Cargo.toml --check",
+    "lint:rust": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run lint:rust && npm test"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
