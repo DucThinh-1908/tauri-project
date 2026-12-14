@@ -47,12 +47,30 @@ src/
 src-tauri/
   src/lib.rs      Khởi tạo app, khai báo các lệnh
   src/commands/   Các lệnh Rust, mỗi nhóm một file
+  src/db.rs       Mở SQLite, tạo và nâng cấp bảng
   src/error.rs    Kiểu lỗi chung
   capabilities/   Quyền của cửa sổ app
   tauri.conf.json Tên app, cửa sổ, đóng gói
 ```
 
 Giải thích các file cấu hình giao diện: [docs/giao-dien.md](docs/giao-dien.md).
+
+## Dữ liệu
+
+Sản phẩm, khách hàng và ghi chú lưu bằng SQLite tại `%APPDATA%\com.hellotauri.desktop\data.db`. Xóa file này là mất hết dữ liệu.
+
+Muốn thêm bảng hoặc cột: thêm một câu SQL vào **cuối** mảng `MIGRATIONS` trong `src-tauri/src/db.rs`, không sửa câu đã có. App tự chạy phần còn thiếu khi mở.
+
+## Thêm một danh sách mới
+
+Làm theo mẫu sản phẩm, ví dụ với nhà cung cấp (`supplier`):
+
+1. `src-tauri/src/db.rs`: thêm `CREATE TABLE suppliers (...)` vào cuối `MIGRATIONS`.
+2. `src-tauri/src/commands/`: chép `products.rs` thành `suppliers.rs`, đổi tên và các cột, rồi thêm `pub mod suppliers;` vào `mod.rs`.
+3. `src-tauri/src/lib.rs`: khai báo 4 lệnh `list_suppliers`, `create_supplier`, `update_supplier`, `delete_supplier`.
+4. `src/lib/api.ts`: thêm type `Supplier` và dòng `suppliers: crud<Supplier>("supplier", "suppliers")`.
+5. `src/components/suppliers.tsx`: chép `products.tsx`, sửa mảng `fields`.
+6. `src/app/suppliers/page.tsx`: chép trang sản phẩm, rồi thêm link vào `src/components/nav.tsx`.
 
 ## Thêm một lệnh Rust mới
 
